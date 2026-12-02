@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "playwright test"
+    "test": "node --test tests/subscribe.test.js tests/confirm.test.js tests/email-checks.test.js && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1"
