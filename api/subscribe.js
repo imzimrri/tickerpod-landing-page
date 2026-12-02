@@ -6,6 +6,8 @@
 //   RESEND_API_KEY   Resend API key
 //   SIGNUP_SECRET    long random string used to sign confirmation links
 //   CONFIRM_FROM     (optional) sender, e.g. "TickerPod <hello@tickerpod.ai>"
+//   SITE_URL         (optional) base address for emailed links; defaults to the live site
+//                    (previews use their own address from VERCEL_URL)
 import { makeToken } from './_token.js'
 import { checkEmailDomain } from './_email-checks.js'
 
@@ -58,8 +60,9 @@ export function createHandler({ checkDomain = checkEmailDomain, now = () => Date
     }
 
     const token = makeToken({ email, firstName }, secret, now())
-    const link = `${origin}/api/confirm?token=${encodeURIComponent(token)}`
-    const greeting = firstName ? `Hi ${escapeHtml(firstName)},` : 'Hi,'
+    const link = `${siteBase()}/api/confirm?token=${encodeURIComponent(token)}`
+    // A fixed greeting: the typed name goes to an address nobody has verified yet,
+    // so it must not appear in an email we send from our domain.
 
     try {
       const response = await fetch('https://api.resend.com/emails', {
@@ -73,8 +76,8 @@ export function createHandler({ checkDomain = checkEmailDomain, now = () => Date
           from: process.env.CONFIRM_FROM || 'TickerPod <hello@tickerpod.ai>',
           to: [email],
           subject: 'Confirm your TickerPod signup',
-          text: `${firstName ? `Hi ${firstName},` : 'Hi,'}\n\nTap this link to confirm your email and join the TickerPod waitlist:\n${link}\n\nThe link works for 24 hours. If you did not sign up, you can ignore this email.`,
-          html: `<p>${greeting}</p><p>Tap the button to confirm your email and join the TickerPod waitlist.</p><p><a href="${link}" style="display:inline-block;background:#000;color:#fff;padding:12px 20px;font-weight:bold;text-decoration:none">Confirm my email</a></p><p>The link works for 24 hours. If you did not sign up, you can ignore this email.</p>`,
+          text: `Hi,\n\nTap this link to confirm your email and join the TickerPod waitlist:\n${link}\n\nThe link works for 24 hours. If you did not sign up, you can ignore this email.`,
+          html: `<p>Hi,</p><p>Tap the button to confirm your email and join the TickerPod waitlist.</p><p><a href="${escapeHtml(link)}" style="display:inline-block;background:#000;color:#fff;padding:12px 20px;font-weight:bold;text-decoration:none">Confirm my email</a></p><p>The link works for 24 hours. If you did not sign up, you can ignore this email.</p>`,
         }),
       })
       if (response.ok) return reply(res, 200, OK_MESSAGE)
@@ -92,12 +95,26 @@ export function createHandler({ checkDomain = checkEmailDomain, now = () => Date
 
 export default createHandler()
 
+// The address used in emailed links. Fixed on the server: the live site, or this
+// preview deployment's own address (set by Vercel, not by the request).
+function siteBase() {
+  if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, '')
+  if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
+  return 'https://tickerpod.ai'
+}
+
 function isAllowedOrigin(origin) {
   if (!origin) return false
   try {
     const { protocol, hostname } = new URL(origin)
     if (protocol !== 'https:') return false
-    return hostname === 'tickerpod.ai' || hostname === 'www.tickerpod.ai' || hostname.endsWith('.vercel.app')
+    return (
+      hostname === 'tickerpod.ai' ||
+      hostname === 'www.tickerpod.ai' ||
+      hostname === 'tickerpod-landing-page.vercel.app' ||
+      // this project's own preview deployments only, not anyone's *.vercel.app
+      /^tickerpod-landing-page-[a-z0-9-]+-zimrrigudino-4250s-projects\.vercel\.app$/.test(hostname)
+    )
   } catch {
     return false
   }
