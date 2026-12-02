@@ -4,6 +4,10 @@
 //   RESEND_SEGMENT_ID   (optional) id of the segment to add contacts to
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const NAME_PATTERN = /^[\p{L}\p{M}' .-]+$/u
+const MAX_NAME_LENGTH = 50
+const MAX_EMAIL_LENGTH = 254
+const MIN_FILL_MS = 2000
 
 function reply(res, status, message) {
   res.status(status).json({ message })
@@ -22,12 +26,20 @@ export default async function handler(req, res) {
 
   const body = typeof req.body === 'string' ? safeParse(req.body) : req.body ?? {}
   const email = String(body.email ?? '').trim().toLowerCase()
-  const firstName = String(body.firstName ?? '').trim().slice(0, 80)
+  const firstName = String(body.firstName ?? '').trim()
 
-  // A hidden field real people never fill in. Pretend it worked for bots.
+  // Bot traps. Pretend it worked so bots do not learn what to change:
+  // 1) a hidden field real people never fill in;
+  // 2) forms submitted faster than a person can type (under 2 seconds).
   if (body.company) return reply(res, 200, "You're on the list!")
+  if (typeof body.elapsedMs !== 'number' || body.elapsedMs < MIN_FILL_MS) return reply(res, 200, "You're on the list!")
 
-  if (!email || email.length > 320 || !EMAIL_PATTERN.test(email)) {
+  // Length and content caps. Names are letters, spaces, apostrophes, dots and hyphens only.
+  if (firstName.length > MAX_NAME_LENGTH || (firstName && !NAME_PATTERN.test(firstName))) {
+    return reply(res, 400, 'Please use only letters in your name (50 characters at most).')
+  }
+
+  if (!email || email.length > MAX_EMAIL_LENGTH || !EMAIL_PATTERN.test(email)) {
     return reply(res, 400, 'Please enter a valid email address.')
   }
 

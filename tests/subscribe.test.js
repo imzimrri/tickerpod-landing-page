@@ -24,7 +24,7 @@ function call({ method = 'POST', body = {}, env = {}, resend, origin = 'https://
       return this
     },
   }
-  return handler({ method, body, headers: origin ? { origin } : {} }, res).then(() => {
+  return handler({ method, body: method === 'POST' && body !== null && 'elapsedMs' in body ? body : { elapsedMs: 5000, ...body }, headers: origin ? { origin } : {} }, res).then(() => {
     process.env = saved
     return { ...result, requests }
   })
@@ -90,4 +90,30 @@ test('accepts the www site and Vercel preview deployments', async () => {
     const r = await call({ body: { email: 'a@b.co' }, origin })
     assert.equal(r.status, 200, `origin ${origin}`)
   }
+})
+
+test('a form submitted too fast looks successful but sends nothing', async () => {
+  const r = await call({ body: { email: 'a@b.co', elapsedMs: 300 } })
+  assert.equal(r.status, 200)
+  assert.equal(r.requests.length, 0)
+  const missing = await call({ body: { email: 'a@b.co', elapsedMs: 'soon' } })
+  assert.equal(missing.requests.length, 0)
+})
+
+test('names: letters only and at most 50 characters', async () => {
+  for (const name of ['Sam <script>', 'http://spam.example', 'x'.repeat(51), '12345']) {
+    const r = await call({ body: { email: 'a@b.co', firstName: name } })
+    assert.equal(r.status, 400, name)
+    assert.equal(r.requests.length, 0)
+  }
+  for (const name of ["Zoë", "O'Brien", 'Mary-Jane', 'José Luis', '李']) {
+    const r = await call({ body: { email: 'a@b.co', firstName: name } })
+    assert.equal(r.status, 200, name)
+  }
+})
+
+test('emails longer than 254 characters are refused', async () => {
+  const r = await call({ body: { email: `${'a'.repeat(250)}@b.co` } })
+  assert.equal(r.status, 400)
+  assert.equal(r.requests.length, 0)
 })

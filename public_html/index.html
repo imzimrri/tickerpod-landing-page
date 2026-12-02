@@ -445,12 +445,12 @@
                     <form id="signup-form" class="space-y-5" novalidate>
                       <div>
                         <label for="signup-name" class="block text-sm font-black uppercase mb-2">First name</label>
-                        <input id="signup-name" name="firstName" type="text" autocomplete="given-name" maxlength="80"
+                        <input id="signup-name" name="firstName" type="text" autocomplete="given-name" maxlength="50"
                           class="w-full border-4 border-black p-3 text-base font-bold bg-white text-black" />
                       </div>
                       <div>
                         <label for="signup-email" class="block text-sm font-black uppercase mb-2">Email <span aria-hidden="true">*</span></label>
-                        <input id="signup-email" name="email" type="email" required autocomplete="email" maxlength="320"
+                        <input id="signup-email" name="email" type="email" required autocomplete="email" maxlength="254"
                           class="w-full border-4 border-black p-3 text-base font-bold bg-white text-black" />
                       </div>
                       <div style="position: absolute; left: -5000px;" aria-hidden="true">
@@ -468,6 +468,7 @@
                         var form = document.getElementById("signup-form")
                         var message = document.getElementById("signup-message")
                         var button = document.getElementById("signup-submit")
+                        var shownAt = Date.now()
                         form.addEventListener("submit", function (event) {
                           event.preventDefault()
                           var email = form.email.value.trim()
@@ -485,6 +486,7 @@
                               email: email,
                               firstName: form.firstName.value.trim(),
                               company: form.company.value,
+                              elapsedMs: Date.now() - shownAt,
                             }),
                           })
                             .then(function (response) {
@@ -494,11 +496,8 @@
                             })
                             .then(function (result) {
                               message.textContent = result.data.message || "Something went wrong. Please try again."
-                              if (result.ok) {
-                                form.reset()
-                              } else {
-                                button.disabled = false
-                              }
+                              if (result.ok) form.reset()
+                              button.disabled = false
                             })
                             .catch(function () {
                               message.textContent = "Network problem. Please try again."

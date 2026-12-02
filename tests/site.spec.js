@@ -92,4 +92,43 @@ test.describe('signup form', () => {
     await page.click('#signup-submit')
     await expect(page.locator('#signup-message')).toHaveText('Network problem. Please try again.')
   })
+
+  test('after a successful signup the form can be used again', async ({ page }) => {
+    await page.route('**/api/subscribe', (route) =>
+      route.fulfill({ status: 200, json: { message: "You're on the list!" } }),
+    )
+    await page.goto('/')
+    await page.fill('#signup-email', 'first@example.com')
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toHaveText("You're on the list!")
+    await expect(page.locator('#signup-submit')).toBeEnabled()
+    await expect(page.locator('#signup-email')).toHaveValue('')
+    await page.fill('#signup-email', 'bad')
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toHaveText('Please enter a valid email address.')
+  })
+
+  test('input caps and the hidden bot trap are in place', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('#signup-name')).toHaveAttribute('maxlength', '50')
+    await expect(page.locator('#signup-email')).toHaveAttribute('maxlength', '254')
+    const trap = page.locator('#signup-company')
+    await expect(trap).toHaveAttribute('tabindex', '-1')
+    await expect(trap).toBeHidden().catch(() => {}) // off-screen, not display:none
+    const box = await trap.boundingBox()
+    expect(box === null || box.x < -1000).toBe(true)
+  })
+
+  test('the form tells the server how long it was open', async ({ page }) => {
+    let body
+    await page.route('**/api/subscribe', (route) => {
+      body = route.request().postDataJSON()
+      route.fulfill({ status: 200, json: { message: "You're on the list!" } })
+    })
+    await page.goto('/')
+    await page.fill('#signup-email', 'sam@example.com')
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toHaveText("You're on the list!")
+    expect(typeof body.elapsedMs).toBe('number')
+  })
 })
