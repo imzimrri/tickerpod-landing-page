@@ -1,0 +1,95 @@
+import { test, expect } from '@playwright/test'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+
+const SITE = join(process.cwd(), 'public_html')
+
+test.describe('links', () => {
+  test('no link on the home page is an empty placeholder', async ({ page }) => {
+    await page.goto('/')
+    const hrefs = await page.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href')))
+    expect(hrefs.filter((href) => href === '#' || href === '' || href === null)).toEqual([])
+  })
+
+  test('the LinkedIn link goes to LinkedIn and opens safely in a new tab', async ({ page }) => {
+    await page.goto('/')
+    const link = page.locator('a:has(.sr-only:text("LinkedIn"))')
+    await expect(link).toHaveAttribute('href', /^https:\/\/(www\.)?linkedin\.com\//)
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('rel', /noopener/)
+  })
+
+  test('every in-page anchor points at something that exists', async ({ page }) => {
+    await page.goto('/')
+    const anchors = await page.locator('a[href^="#"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')))
+    for (const anchor of new Set(anchors.filter((a) => a.length > 1))) {
+      await expect(page.locator(anchor), `${anchor} should exist`).toHaveCount(1)
+    }
+  })
+
+  test('internal page links point at files that exist', async ({ page }) => {
+    await page.goto('/')
+    const hrefs = await page.locator('a[href]').evaluateAll((links) => links.map((a) => a.getAttribute('href')))
+    const internal = hrefs.filter((h) => h.startsWith('/') && !h.startsWith('//')).map((h) => h.split('#')[0])
+    for (const href of new Set(internal.filter(Boolean))) {
+      const file = href === '/' ? 'index.html' : href.replace(/^\//, '')
+      const candidates = [file, `${file}.html`]
+      expect(candidates.some((c) => existsSync(join(SITE, c))), `${href} has a file`).toBe(true)
+    }
+  })
+
+  test('the old Mailchimp scripts are gone', async ({ page }) => {
+    const requests = []
+    page.on('request', (request) => requests.push(request.url()))
+    await page.goto('/')
+    expect(requests.filter((url) => /mailchimp|list-manage/i.test(url))).toEqual([])
+  })
+})
+
+test.describe('signup form', () => {
+  test('a bad email shows a clear message and sends nothing', async ({ page }) => {
+    let sent = 0
+    await page.route('**/api/subscribe', (route) => {
+      sent += 1
+      route.fulfill({ status: 200, json: { message: "You're on the list!" } })
+    })
+    await page.goto('/')
+    await page.fill('#signup-email', 'not-an-email')
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toHaveText('Please enter a valid email address.')
+    expect(sent).toBe(0)
+  })
+
+  test('addresses that do not end in .com are accepted', async ({ page }) => {
+    let body
+    await page.route('**/api/subscribe', (route) => {
+      body = route.request().postDataJSON()
+      route.fulfill({ status: 200, json: { message: "You're on the list!" } })
+    })
+    await page.goto('/')
+    await page.fill('#signup-name', 'Sam')
+    await page.fill('#signup-email', 'sam@example.org')
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toHaveText("You're on the list!")
+    expect(body).toMatchObject({ email: 'sam@example.org', firstName: 'Sam' })
+  })
+
+  test('a server error is shown and the form can be retried', async ({ page }) => {
+    await page.route('**/api/subscribe', (route) =>
+      route.fulfill({ status: 502, json: { message: 'We could not save your signup. Please try again.' } }),
+    )
+    await page.goto('/')
+    await page.fill('#signup-email', 'sam@example.com')
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toHaveText('We could not save your signup. Please try again.')
+    await expect(page.locator('#signup-submit')).toBeEnabled()
+  })
+
+  test('a network failure is explained', async ({ page }) => {
+    await page.route('**/api/subscribe', (route) => route.abort())
+    await page.goto('/')
+    await page.fill('#signup-email', 'sam@example.com')
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toHaveText('Network problem. Please try again.')
+  })
+})
