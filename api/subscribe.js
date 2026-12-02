@@ -15,6 +15,11 @@ export default async function handler(req, res) {
     return reply(res, 405, 'Method not allowed.')
   }
 
+  // Only accept signups that come from our own pages (a light check against
+  // other sites or scripts posting here; real abuse protection is a Vercel
+  // firewall rate limit and, later, double opt-in).
+  if (!isAllowedOrigin(req.headers?.origin)) return reply(res, 403, 'Signups are only accepted from tickerpod.ai.')
+
   const body = typeof req.body === 'string' ? safeParse(req.body) : req.body ?? {}
   const email = String(body.email ?? '').trim().toLowerCase()
   const firstName = String(body.firstName ?? '').trim().slice(0, 80)
@@ -32,7 +37,9 @@ export default async function handler(req, res) {
     return reply(res, 500, 'Signups are unavailable right now. Please try again later.')
   }
 
-  const contact = { email, unsubscribed: false }
+  // Never send `unsubscribed`: new contacts default to subscribed, and an
+  // existing contact who opted out must stay opted out.
+  const contact = { email }
   if (firstName) contact.first_name = firstName
   if (process.env.RESEND_SEGMENT_ID) contact.segments = [{ id: process.env.RESEND_SEGMENT_ID }]
 
@@ -59,6 +66,17 @@ export default async function handler(req, res) {
   } catch (error) {
     console.error('[subscribe] request failed', error)
     return reply(res, 502, 'We could not save your signup. Please try again.')
+  }
+}
+
+function isAllowedOrigin(origin) {
+  if (!origin) return false
+  try {
+    const { protocol, hostname } = new URL(origin)
+    if (protocol !== 'https:') return false
+    return hostname === 'tickerpod.ai' || hostname === 'www.tickerpod.ai' || hostname.endsWith('.vercel.app')
+  } catch {
+    return false
   }
 }
 

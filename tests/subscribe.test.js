@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import handler from '../api/subscribe.js'
 
-function call({ method = 'POST', body = {}, env = {}, resend } = {}) {
+function call({ method = 'POST', body = {}, env = {}, resend, origin = 'https://tickerpod.ai' } = {}) {
   const saved = { ...process.env }
   Object.assign(process.env, { RESEND_API_KEY: 're_test', ...env })
   for (const key of Object.keys(env)) if (env[key] === undefined) delete process.env[key]
@@ -24,7 +24,7 @@ function call({ method = 'POST', body = {}, env = {}, resend } = {}) {
       return this
     },
   }
-  return handler({ method, body }, res).then(() => {
+  return handler({ method, body, headers: origin ? { origin } : {} }, res).then(() => {
     process.env = saved
     return { ...result, requests }
   })
@@ -45,7 +45,8 @@ test('accepts non-.com addresses and sends the contact to Resend', async () => {
   const r = await call({ body: { email: 'Sam@Example.ORG', firstName: 'Sam' }, env: { RESEND_SEGMENT_ID: 'seg_1' } })
   assert.equal(r.status, 200)
   const sent = JSON.parse(r.requests[0].options.body)
-  assert.deepEqual(sent, { email: 'sam@example.org', unsubscribed: false, first_name: 'Sam', segments: [{ id: 'seg_1' }] })
+  assert.deepEqual(sent, { email: 'sam@example.org', first_name: 'Sam', segments: [{ id: 'seg_1' }] })
+  assert.equal('unsubscribed' in sent, false, 'must never change an existing contact opt-out state')
   assert.equal(r.requests[0].url, 'https://api.resend.com/contacts')
   assert.equal(r.requests[0].options.headers.Authorization, 'Bearer re_test')
   assert.ok(r.requests[0].options.headers['User-Agent'])
@@ -74,4 +75,19 @@ test('a duplicate response does not reveal that the address already exists', asy
   const r = await call({ body: { email: 'a@b.co' }, resend: () => new Response('exists', { status: 409 }) })
   assert.equal(r.status, 200)
   assert.equal(r.body.message, "You're on the list!")
+})
+
+test('rejects posts that do not come from our own site', async () => {
+  for (const origin of [null, 'https://evil.example', 'http://tickerpod.ai', 'https://tickerpod.ai.evil.example']) {
+    const r = await call({ body: { email: 'a@b.co' }, origin })
+    assert.equal(r.status, 403, `origin ${origin}`)
+    assert.equal(r.requests.length, 0)
+  }
+})
+
+test('accepts the www site and Vercel preview deployments', async () => {
+  for (const origin of ['https://www.tickerpod.ai', 'https://tickerpod-landing-page-git-fix-site-bugs-x.vercel.app']) {
+    const r = await call({ body: { email: 'a@b.co' }, origin })
+    assert.equal(r.status, 200, `origin ${origin}`)
+  }
 })
