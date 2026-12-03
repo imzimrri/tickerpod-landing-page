@@ -2,7 +2,8 @@
 // correctly signed token adds the person to the Resend contact list.
 //
 // Vercel environment variables: RESEND_API_KEY, SIGNUP_SECRET,
-// RESEND_SEGMENT_ID (optional).
+// RESEND_SEGMENT_ID (optional), NOTIFY_EMAIL (optional: get an email for each new
+// subscriber), CONFIRM_FROM (optional sender).
 import { inspectToken } from './_token.js'
 
 function page(res, status, title, text) {
@@ -52,6 +53,7 @@ export default async function handler(req, res) {
     })
     // Clicking the link twice is fine: an existing contact (409) counts as confirmed.
     if (response.ok || response.status === 409) {
+      if (response.ok) await notifyOwner(apiKey, signup)
       return page(res, 200, "You're confirmed!", "Thanks for joining the TickerPod waitlist. We'll be in touch.")
     }
     console.error('[confirm] Resend responded', response.status, (await response.text()).slice(0, 300))
@@ -59,5 +61,31 @@ export default async function handler(req, res) {
   } catch (error) {
     console.error('[confirm] request failed', error)
     return page(res, 502, 'Something went wrong', 'We could not confirm your signup. Please try the link again in a minute.')
+  }
+}
+
+// Optional "new subscriber" email to the owner. Never blocks or fails the signup.
+async function notifyOwner(apiKey, signup) {
+  const to = process.env.NOTIFY_EMAIL
+  if (!to) return
+  const name = signup.firstName ? ` (${signup.firstName})` : ''
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'tickerpod-site/1.0',
+      },
+      body: JSON.stringify({
+        from: process.env.CONFIRM_FROM || 'TickerPod <hello@tickerpod.ai>',
+        to: [to],
+        subject: 'New TickerPod subscriber',
+        text: `${signup.email}${name} just confirmed their signup for the TickerPod waitlist.`,
+      }),
+    })
+    if (!response.ok) console.error('[confirm] owner notification failed', response.status)
+  } catch (error) {
+    console.error('[confirm] owner notification failed', error)
   }
 }

@@ -68,3 +68,36 @@ test('a rejected link says why, without echoing the token', async () => {
   const expired = makeToken({ email: 'a@b.co' }, SECRET, Date.now() - 2 * 24 * 60 * 60 * 1000)
   assert.match((await call({ token: expired })).html, /code: expired/)
 })
+
+test('the owner gets an email for a new subscriber when NOTIFY_EMAIL is set', async () => {
+  const r = await call({ token: makeToken({ email: 'sam@example.org', firstName: 'Sam' }, SECRET), env: { NOTIFY_EMAIL: 'owner@example.com' } })
+  assert.equal(r.status, 200)
+  assert.equal(r.requests.length, 2)
+  assert.equal(r.requests[1].url, 'https://api.resend.com/emails')
+  const sent = JSON.parse(r.requests[1].options.body)
+  assert.deepEqual(sent.to, ['owner@example.com'])
+  assert.match(sent.text, /sam@example\.org \(Sam\)/)
+})
+
+test('no notification without NOTIFY_EMAIL, and none for a repeat click', async () => {
+  const none = await call({ token: makeToken({ email: 'a@b.co' }, SECRET) })
+  assert.equal(none.requests.length, 1)
+  const repeat = await call({
+    token: makeToken({ email: 'a@b.co' }, SECRET),
+    env: { NOTIFY_EMAIL: 'owner@example.com' },
+    resend: () => new Response('exists', { status: 409 }),
+  })
+  assert.equal(repeat.status, 200)
+  assert.equal(repeat.requests.length, 1)
+})
+
+test('a failing notification never breaks the confirmation', async () => {
+  let calls = 0
+  const r = await call({
+    token: makeToken({ email: 'a@b.co' }, SECRET),
+    env: { NOTIFY_EMAIL: 'owner@example.com' },
+    resend: () => (++calls === 1 ? new Response('{}', { status: 200 }) : new Response('boom', { status: 500 })),
+  })
+  assert.equal(r.status, 200)
+  assert.match(r.html, /confirmed/i)
+})
