@@ -224,3 +224,20 @@ test.describe('sample player', () => {
     await expect(page.locator('[data-error]')).toContainText('could not be loaded')
   })
 })
+
+test.describe('no string-evaluating scripts', () => {
+  for (const name of ['', 'privacy.html', 'terms.html', 'support.html']) {
+    test(`/${name} loads no CDN scripts and has no inline eval`, async ({ page }) => {
+      const scripts = []
+      page.on('request', (request) => request.resourceType() === 'script' && scripts.push(request.url()))
+      const errors = []
+      page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
+      await page.goto(`/${name}`)
+      await page.waitForLoadState('networkidle')
+      expect(scripts.filter((url) => !url.startsWith('http://127.0.0.1'))).toEqual([])
+      expect(errors).toEqual([])
+      const html = await page.content()
+      expect(html).not.toMatch(/cdn\.tailwindcss\.com|text\/tailwindcss/)
+    })
+  }
+})
