@@ -2,20 +2,41 @@
   "note": "To add an episode: copy the audio file into this folder, then add an entry below (newest first). Dates are the real recording dates and are shown on the page.",
   "episodes": [
     {
+      "id": "2026-11-02-big-tech-battles-ai-costs",
+      "title": "Big Tech battles AI costs",
+      "recorded": "2026-11-02",
+      "file": "episodes/2026-11-02-big-tech-battles-ai-costs.m4a",
+      "tickers": [
+        "AAPL",
+        "MSFT",
+        "WM",
+        "COST",
+        "WDAY",
+        "NFLX",
+        "GOOGL",
+        "AVGO",
+        "META",
+        "SONY"
+      ],
+      "description": "A ten-stock portfolio in one briefing: cloud growth at Microsoft and Google, the cost of AI spending at Meta, Apple's margins, and what moved Costco, Workday, Netflix, Broadcom, Waste Management and Sony."
+    },
+    {
       "id": "2025-12-12-diversified-portfolio",
       "title": "A diversified portfolio, one briefing",
       "recorded": "2025-12-12",
       "file": "episodes/2025-12-12-diversified-portfolio.m4a",
-      "tickers": ["AAPL", "WDAY", "GOOGL", "AMZN", "AVGO", "NFLX", "COST", "VICI", "MA"],
+      "tickers": [
+        "AAPL",
+        "WDAY",
+        "GOOGL",
+        "AMZN",
+        "AVGO",
+        "NFLX",
+        "COST",
+        "VICI",
+        "MA"
+      ],
       "description": "A nine-stock portfolio turned into one focused briefing: earnings, filings, macro data and price moves that mattered that week."
-    },
-    {
-      "id": "2025-10-15-top-5-stocks",
-      "title": "Update: the top 5 stocks",
-      "recorded": "2025-10-15",
-      "file": "episodes/2025-10-15-top-5-stocks.mp3",
-      "tickers": [],
-      "description": "A short market update on five stocks, the way TickerPod narrates it."
     }
   ]
 }
