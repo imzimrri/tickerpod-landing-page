@@ -3,85 +3,60 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy - TickerPod</title>
+    <meta name="description" content="How TickerPod collects, uses and protects your information." />
+    <link rel="icon" href="tickerpod_logo.png" type="image/png" />
     <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800;900&family=Inter:wght@400;500;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
-      rel="stylesheet"
-    />
-    <title>Privacy Policy - Tickerpod</title>
-    <link href="tickerpod_logo.png" rel="icon" type="image/png" />
-    <link href="legal.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+    <link href="styles.css" rel="stylesheet" />
   </head>
-  <body class="bg-white text-black">
-    <div class="relative flex h-auto min-h-screen w-full flex-col">
-      <!-- Header -->
-      <header
-        class="sticky top-0 z-50 flex items-center justify-between bg-white px-4 sm:px-6 lg:px-10 py-6 border-b-6 border-black"
-      >
-        <div class="flex items-center gap-3 text-black">
-          <img
-            src="simple_tickerpod_logo.png"
-            alt="Tickerpod Logo"
-            class="h-10 w-auto"
-            style="filter: contrast(2)"
-          />
-          <h1 class="text-3xl font-black tracking-tighter neo-text-impact">
-            TICKERPOD
-          </h1>
-        </div>
-        <div class="flex items-center gap-4">
-          <a
-            class="inline-flex items-center justify-center h-12 px-6 bg-black text-white text-base font-black uppercase neo-btn"
-            href="index.html"
-            >Back to Home</a
-          >
-        </div>
-      </header>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
 
-      <!-- Main Content -->
-      <main class="flex-1 py-12 md:py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div class="max-w-4xl mx-auto">
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="TickerPod home">
+          <img src="tickerpod_logo.png" alt="" width="36" height="36" />
+          <span>TICKER<b>POD</b></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a class="hide-small" href="/#listen">Listen</a>
+          <a class="hide-small" href="/#how-it-works">How it works</a>
+          <a class="btn small green" href="/#signup">Join the waitlist</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="doc-main privacy">
+        <div class="wrap narrow">
           <!-- Title Card -->
-          <div
-            class="neo-border-black bg-white p-8 md:p-12 mb-8"
-            style="
-              background: linear-gradient(
-                135deg,
-                rgba(30, 215, 96, 0.05) 0%,
-                rgba(255, 255, 255, 1) 100%
-              );
-            "
+          <div class="card doc-title"
           >
-            <h1 class="text-4xl md:text-5xl font-black mb-4 neo-text-impact">
+            <h1>
               Privacy Policy
             </h1>
-            <p class="text-lg font-bold mb-2">
+            <p class="meta">
               Effective Date: October 12, 2026
             </p>
-            <p class="text-base font-medium">Last Updated: December 2, 2026</p>
+            <p>Last Updated: December 2, 2026</p>
           </div>
 
           <!-- Content Card -->
-          <div class="neo-border-black bg-white p-8 md:p-12">
+          <div class="card doc">
             <!-- Introduction -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 Introduction
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed mb-4">
+              <p>
                 Welcome to TickerPod ("we," "our," or "us"). We are committed to
                 protecting your privacy and being transparent about how we
                 collect, use, and protect your personal information. This
                 Privacy Policy explains our practices regarding data we collect
                 through our AI-powered stock portfolio podcast service.
               </p>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
+              <p>
                 By using TickerPod, you agree to the collection and use of
                 information in accordance with this policy. If you do not agree
                 with our policies and practices, please do not use our service.
@@ -91,106 +66,93 @@
             <!-- Information We Collect -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 Information We Collect
               </h2>
-              <div class="mb-6">
-                <h3
-                  class="text-xl font-black mb-3 bg-spotify-green inline-block px-2 py-1"
+              <div class="block">
+                <h3 class="label"
                 >
                   Information You Provide to Us
                 </h3>
                 <p
-                  class="text-base md:text-lg font-medium leading-relaxed mb-3"
                 >
                   When you use the TickerPod app, you provide us with:
                 </p>
-                <ul class="list-none space-y-3 ml-4">
-                  <li class="flex items-start gap-3">
-                    <span class="font-black text-spotify-green mt-1">→</span>
+                <ul class="bullets">
+                  <li class="item">
+                    <span class="dot green">→</span>
                     <span
-                      class="text-base md:text-lg font-medium leading-relaxed"
                     >
-                      <strong class="font-black">Account Information:</strong> Your email address and password when you sign up with email. If you use Sign in with Apple or Google, we receive the name and email address you choose to share (with Apple, this can be a private relay address). Passwords are stored only in hashed form.
+                      <strong class="b">Account Information:</strong> Your email address and password when you sign up with email. If you use Sign in with Apple or Google, we receive the name and email address you choose to share (with Apple, this can be a private relay address). Passwords are stored only in hashed form.
                     </span>
                   </li>
-                  <li class="flex items-start gap-3">
-                    <span class="font-black text-spotify-green mt-1">→</span>
+                  <li class="item">
+                    <span class="dot green">→</span>
                     <span
-                      class="text-base md:text-lg font-medium leading-relaxed"
                     >
-                      <strong class="font-black">Stocks and Lists:</strong> The ticker symbols you add, the names of your stock lists, and your episode choices (content type, voice, and any custom topic you type).
+                      <strong class="b">Stocks and Lists:</strong> The ticker symbols you add, the names of your stock lists, and your episode choices (content type, voice, and any custom topic you type).
                     </span>
                   </li>
-                  <li class="flex items-start gap-3">
-                    <span class="font-black text-spotify-green mt-1">→</span>
+                  <li class="item">
+                    <span class="dot green">→</span>
                     <span
-                      class="text-base md:text-lg font-medium leading-relaxed"
                     >
-                      <strong class="font-black">Support Messages:</strong> Anything you send us when you email support.
+                      <strong class="b">Support Messages:</strong> Anything you send us when you email support.
                     </span>
                   </li>
                 </ul>
               </div>
-              <div class="mb-6">
-                <h3
-                  class="text-xl font-black mb-3 bg-spotify-green inline-block px-2 py-1"
+              <div class="block">
+                <h3 class="label"
                 >
                   Information We Create or Receive
                 </h3>
 
-                <ul class="list-none space-y-3 ml-4">
-                  <li class="flex items-start gap-3">
-                    <span class="font-black text-spotify-green mt-1">→</span>
+                <ul class="bullets">
+                  <li class="item">
+                    <span class="dot green">→</span>
                     <span
-                      class="text-base md:text-lg font-medium leading-relaxed"
                     >
-                      <strong class="font-black">Your Episodes:</strong> The title, script, key points, source links, and audio for each episode we generate for you, plus a count of episodes generated this month.
+                      <strong class="b">Your Episodes:</strong> The title, script, key points, source links, and audio for each episode we generate for you, plus a count of episodes generated this month.
                     </span>
                   </li>
-                  <li class="flex items-start gap-3">
-                    <span class="font-black text-spotify-green mt-1">→</span>
+                  <li class="item">
+                    <span class="dot green">→</span>
                     <span
-                      class="text-base md:text-lg font-medium leading-relaxed"
                     >
-                      <strong class="font-black">Subscription Status:</strong> Whether you have an active subscription, its plan, and its renewal or expiration date. Payments are processed by Apple; we never see your card or payment details.
+                      <strong class="b">Subscription Status:</strong> Whether you have an active subscription, its plan, and its renewal or expiration date. Payments are processed by Apple; we never see your card or payment details.
                     </span>
                   </li>
                 </ul>
               </div>
-              <div class="mb-6">
-                <h3
-                  class="text-xl font-black mb-3 bg-spotify-green inline-block px-2 py-1"
+              <div class="block">
+                <h3 class="label"
                 >
                   Information That Stays on Your Device
                 </h3>
 
-                <ul class="list-none space-y-3 ml-4">
-                  <li class="flex items-start gap-3">
-                    <span class="font-black text-spotify-green mt-1">→</span>
+                <ul class="bullets">
+                  <li class="item">
+                    <span class="dot green">→</span>
                     <span
-                      class="text-base md:text-lg font-medium leading-relaxed"
                     >
-                      <strong class="font-black">Onboarding Answers:</strong> Your answers to the personalization questions during onboarding are stored on your device and are not sent to us.
+                      <strong class="b">Onboarding Answers:</strong> Your answers to the personalization questions during onboarding are stored on your device and are not sent to us.
                     </span>
                   </li>
                 </ul>
               </div>
-              <div class="mb-6">
-                <h3
-                  class="text-xl font-black mb-3 bg-spotify-green inline-block px-2 py-1"
+              <div class="block">
+                <h3 class="label"
                 >
                   Website Visitors
                 </h3>
 
-                <ul class="list-none space-y-3 ml-4">
-                  <li class="flex items-start gap-3">
-                    <span class="font-black text-spotify-green mt-1">→</span>
+                <ul class="bullets">
+                  <li class="item">
+                    <span class="dot green">→</span>
                     <span
-                      class="text-base md:text-lg font-medium leading-relaxed"
                     >
-                      <strong class="font-black">Waitlist Email:</strong> If you join our mailing list on tickerpod.ai, we collect the email address (and optional first name) you enter. We email you a confirmation link, and you are added to the list only after you click it.
+                      <strong class="b">Waitlist Email:</strong> If you join our mailing list on tickerpod.ai, we collect the email address (and optional first name) you enter. We email you a confirmation link, and you are added to the list only after you click it.
                     </span>
                   </li>
                 </ul>
@@ -200,60 +162,55 @@
             <!-- How We Use Your Information -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 How We Use Your Information
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed mb-4">
+              <p>
                 We use the information we collect for the following purposes:
               </p>
-              <ul class="list-none space-y-3 ml-4 mb-4">
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-interactive-blue mt-1">→</span>
+              <ul class="bullets">
+                <li class="item">
+                  <span class="dot blue">→</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
-                    <strong class="font-black">Podcast Generation:</strong> To
+                    <strong class="b">Podcast Generation:</strong> To
                     analyze the stock holdings you provide and generate
                     personalized audio podcasts containing market insights,
                     news, and analysis relevant to your specific investments.
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-interactive-blue mt-1">→</span>
+                <li class="item">
+                  <span class="dot blue">→</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
-                    <strong class="font-black">Content Delivery:</strong> To
+                    <strong class="b">Content Delivery:</strong> To
                     make your generated episodes available to you in the app.
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-interactive-blue mt-1">→</span>
+                <li class="item">
+                  <span class="dot blue">→</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
-                    <strong class="font-black">Service Communication:</strong>
+                    <strong class="b">Service Communication:</strong>
                     To send you important updates about our service, respond to
                     your inquiries, and provide customer support.
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-interactive-blue mt-1">→</span>
+                <li class="item">
+                  <span class="dot blue">→</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
-                    <strong class="font-black">Service Improvement:</strong> To
+                    <strong class="b">Service Improvement:</strong> To
                     understand how users interact with our service and improve
                     podcast quality, accuracy, and user experience.
                   </span>
                 </li>
               </ul>
-              <div class="bg-gray-100 border-4 border-black p-6 mt-4">
-                <p class="text-base md:text-lg font-black mb-2">
+              <div class="callout grey">
+                <p class="strong-line">
                   IMPORTANT: We Do Not Sell Your Data
                 </p>
-                <p class="text-base font-medium leading-relaxed">
+                <p>
                   We never sell, rent, or trade your personal information to
                   third parties for marketing purposes. Your data is used solely
                   to provide and improve the TickerPod service.
@@ -264,56 +221,51 @@
             <!-- Data Storage and Security -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 Data Storage and Security
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed mb-4">
+              <p>
                 We implement industry-standard security measures to protect your
                 personal information:
               </p>
-              <ul class="list-none space-y-3 ml-4 mb-4">
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-black mt-1">■</span>
+              <ul class="bullets">
+                <li class="item">
+                  <span class="dot">■</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
-                    <strong class="font-black">Encryption:</strong> All data
+                    <strong class="b">Encryption:</strong> All data
                     transmitted between your device and our servers is encrypted
                     using industry-standard SSL/TLS protocols.
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-black mt-1">■</span>
+                <li class="item">
+                  <span class="dot">■</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
-                    <strong class="font-black">Secure Storage:</strong> Your
+                    <strong class="b">Secure Storage:</strong> Your
                     information is stored on secure servers with restricted access.
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-black mt-1">■</span>
+                <li class="item">
+                  <span class="dot">■</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
-                    <strong class="font-black">Access Controls:</strong> Only
+                    <strong class="b">Access Controls:</strong> Only
                     authorized personnel have access to personal data, and only
                     for legitimate business purposes.
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-black mt-1">■</span>
+                <li class="item">
+                  <span class="dot">■</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
-                    <strong class="font-black">Data Retention:</strong> We
+                    <strong class="b">Data Retention:</strong> We
                     retain your information only as long as necessary to provide
                     our services and comply with legal obligations.
                   </span>
                 </li>
               </ul>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
+              <p>
                 While we strive to protect your personal information, no method
                 of transmission or storage is 100% secure. We cannot guarantee
                 absolute security, but we continuously work to enhance our
@@ -324,32 +276,31 @@
             <!-- Your Rights and Choices -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 Your Rights and Choices
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed mb-4">
+              <p>
                 You have the following rights regarding your personal
                 information:
               </p>
-              <ul class="list-none space-y-4 ml-4">
-                <li class="border-l-4 border-spotify-green pl-4">
-                  <p class="font-black text-lg mb-1">Access Your Data</p>
-                  <p class="text-base font-medium leading-relaxed">
+              <ul class="bullets">
+                <li class="rule green">
+                  <p class="item-title">Access Your Data</p>
+                  <p>
                     You can request a copy of the personal information we hold
                     about you.
                   </p>
                 </li>
-                <li class="border-l-4 border-spotify-green pl-4">
-                  <p class="font-black text-lg mb-1">Correct Your Data</p>
-                  <p class="text-base font-medium leading-relaxed">
+                <li class="rule green">
+                  <p class="item-title">Correct Your Data</p>
+                  <p>
                     You can request corrections to any inaccurate or incomplete
                     personal information.
                   </p>
                 </li>
-                <li class="border-l-4 border-spotify-green pl-4">
-                  <p class="font-black text-lg mb-1">Delete Your Data</p>
-                  <p class="text-base font-medium leading-relaxed">
+                <li class="rule green">
+                  <p class="item-title">Delete Your Data</p>
+                  <p>
                     You can delete your account at any time in the app under
                     Settings → Delete Account. This immediately deletes your
                     account, stock lists, and episodes; episode audio files
@@ -358,26 +309,26 @@
                     you manage in your Apple ID settings.
                   </p>
                 </li>
-                <li class="border-l-4 border-spotify-green pl-4">
-                  <p class="font-black text-lg mb-1">
+                <li class="rule green">
+                  <p class="item-title">
                     Opt-Out of Communications
                   </p>
-                  <p class="text-base font-medium leading-relaxed">
+                  <p>
                     You can unsubscribe from marketing emails at any time using
                     the unsubscribe link in our emails.
                   </p>
                 </li>
-                <li class="border-l-4 border-spotify-green pl-4">
-                  <p class="font-black text-lg mb-1">Data Portability</p>
-                  <p class="text-base font-medium leading-relaxed">
+                <li class="rule green">
+                  <p class="item-title">Data Portability</p>
+                  <p>
                     You can request your data in a structured, commonly used,
                     machine-readable format.
                   </p>
                 </li>
               </ul>
-              <p class="text-base md:text-lg font-medium leading-relaxed mt-6">
+              <p>
                 To exercise any of these rights, please contact us at
-                <span class="font-black bg-spotify-green px-2 py-1"
+                <span class="mark"
                   >privacy@tickerpod.ai</span
                 >
               </p>
@@ -386,71 +337,67 @@
             <!-- Data Sharing and Third Parties -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 Data Sharing and Third Parties
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed mb-4">
+              <p>
                 We may share your information in the following limited
                 circumstances:
               </p>
-              <ul class="list-none space-y-3 ml-4">
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-black mt-1">→</span>
+              <ul class="bullets">
+                <li class="item">
+                  <span class="dot">→</span>
                   <div
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
-                    <strong class="font-black">Service Providers:</strong> We
+                    <strong class="b">Service Providers:</strong> We
                     use the following companies to run TickerPod. Each receives
                     only the information it needs for the job listed:
-                  <ul class="list-disc ml-6 mt-3 space-y-2">
+                  <ul class="discs">
                     <li>
-                      <strong class="font-black">Supabase:</strong> Hosts our database, user accounts, audio files, and backend. Stores all of the app information described above.
+                      <strong class="b">Supabase:</strong> Hosts our database, user accounts, audio files, and backend. Stores all of the app information described above.
                     </li>
                     <li>
-                      <strong class="font-black">Google (Gemini API):</strong> Researches the news and writes each episode's script. Receives your tickers, content type, and any custom topic, but not your name or email. These requests may be processed under Google terms that allow Google to use them to improve its products.
+                      <strong class="b">Google (Gemini API):</strong> Researches the news and writes each episode's script. Receives your tickers, content type, and any custom topic, but not your name or email. These requests may be processed under Google terms that allow Google to use them to improve its products.
                     </li>
                     <li>
-                      <strong class="font-black">Speechify:</strong> Turns each episode's script into audio. Receives the script text only.
+                      <strong class="b">Speechify:</strong> Turns each episode's script into audio. Receives the script text only.
                     </li>
                     <li>
-                      <strong class="font-black">LangSmith (LangChain):</strong> Records each episode-generation request (tickers, content type, custom topic, and the generated script) so we can monitor quality and fix errors.
+                      <strong class="b">LangSmith (LangChain):</strong> Records each episode-generation request (tickers, content type, custom topic, and the generated script) so we can monitor quality and fix errors.
                     </li>
                     <li>
-                      <strong class="font-black">RevenueCat:</strong> Manages subscriptions. Receives an anonymous account ID and your purchase history from Apple.
+                      <strong class="b">RevenueCat:</strong> Manages subscriptions. Receives an anonymous account ID and your purchase history from Apple.
                     </li>
                     <li>
-                      <strong class="font-black">Apple and Google:</strong> Provide Sign in with Apple and Google Sign-In, if you use them. Apple processes all payments.
+                      <strong class="b">Apple and Google:</strong> Provide Sign in with Apple and Google Sign-In, if you use them. Apple processes all payments.
                     </li>
                     <li>
-                      <strong class="font-black">Resend:</strong> Stores the email addresses (and optional first names) of people who join our website mailing list, and sends our confirmation and update emails.
+                      <strong class="b">Resend:</strong> Stores the email addresses (and optional first names) of people who join our website mailing list, and sends our confirmation and update emails.
                     </li>
                     <li>
-                      <strong class="font-black">Hostinger:</strong> Hosts our email, including messages you send to support.
+                      <strong class="b">Hostinger:</strong> Hosts our email, including messages you send to support.
                     </li>
                     <li>
-                      <strong class="font-black">Vercel:</strong> Hosts the tickerpod.ai website.
+                      <strong class="b">Vercel:</strong> Hosts the tickerpod.ai website.
                     </li>
                   </ul>
                   </div>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-black mt-1">→</span>
+                <li class="item">
+                  <span class="dot">→</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
-                    <strong class="font-black">Legal Requirements:</strong> We
+                    <strong class="b">Legal Requirements:</strong> We
                     may disclose your information if required by law, court
                     order, or government regulation, or to protect our rights
                     and safety.
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-black mt-1">→</span>
+                <li class="item">
+                  <span class="dot">→</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
-                    <strong class="font-black">Business Transfers:</strong> In
+                    <strong class="b">Business Transfers:</strong> In
                     the event of a merger, acquisition, or sale of assets, your
                     information may be transferred to the acquiring entity.
                   </span>
@@ -461,37 +408,33 @@
             <!-- Data Protection Compliance -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 Data Protection Compliance
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed mb-4">
+              <p>
                 TickerPod is committed to complying with applicable data
                 protection laws and regulations, including:
               </p>
-              <ul class="list-none space-y-3 ml-4">
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-interactive-blue mt-1">•</span>
+              <ul class="bullets">
+                <li class="item">
+                  <span class="dot blue">•</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
                     General Data Protection Regulation (GDPR) for users in the
                     European Economic Area
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-interactive-blue mt-1">•</span>
+                <li class="item">
+                  <span class="dot blue">•</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
                     California Consumer Privacy Act (CCPA) for California
                     residents
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-interactive-blue mt-1">•</span>
+                <li class="item">
+                  <span class="dot blue">•</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
                     Other applicable regional and federal privacy laws
                   </span>
@@ -502,16 +445,15 @@
             <!-- Children's Privacy -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 Children's Privacy
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
+              <p>
                 TickerPod is not intended for use by individuals under the age
                 of 18. We do not knowingly collect personal information from
                 children. If you believe we have inadvertently collected
                 information from a child, please contact us immediately at
-                <span class="font-black">privacy@tickerpod.ai</span> and we
+                <span class="b">privacy@tickerpod.ai</span> and we
                 will promptly delete such information.
               </p>
             </section>
@@ -519,18 +461,17 @@
             <!-- Cookies and Tracking -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 Cookies and Tracking Technologies
               </h2>
 
-              <p class="text-base md:text-lg font-medium leading-relaxed mb-4">
+              <p>
                 The TickerPod app does not contain advertising or third-party
                 analytics, and we do not track you across other companies'
                 apps or websites. The app stores your sign-in session and
                 preferences on your device so you stay signed in.
               </p>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
+              <p>
                 Our website does not use analytics or advertising cookies, and the
                 mailing-list sign-up form does not set cookies.
               </p>
@@ -539,11 +480,10 @@
             <!-- International Users -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 International Users
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
+              <p>
                 If you are accessing TickerPod from outside the United States,
                 please be aware that your information may be transferred to,
                 stored, and processed in the United States or other countries
@@ -555,36 +495,33 @@
             <!-- Changes to This Policy -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 Changes to This Privacy Policy
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed mb-4">
+              <p>
                 We may update this Privacy Policy from time to time to reflect
                 changes in our practices, legal requirements, or service
                 offerings. We will notify you of any material changes by:
               </p>
-              <ul class="list-none space-y-2 ml-4 mb-4">
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-black mt-1">→</span>
+              <ul class="bullets">
+                <li class="item">
+                  <span class="dot">→</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
                     Posting the updated policy on our website with a new
                     "Effective Date"
                   </span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-black text-black mt-1">→</span>
+                <li class="item">
+                  <span class="dot">→</span>
                   <span
-                    class="text-base md:text-lg font-medium leading-relaxed"
                   >
                     Sending you an email notification if the changes
                     significantly affect your rights
                   </span>
                 </li>
               </ul>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
+              <p>
                 Your continued use of TickerPod after such changes constitutes
                 acceptance of the updated Privacy Policy.
               </p>
@@ -593,50 +530,46 @@
             <!-- Contact Us -->
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 Contact Us
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed mb-4">
+              <p>
                 If you have questions, concerns, or requests regarding this
                 Privacy Policy or our data practices, please contact us:
               </p>
-              <div class="bg-gray-100 border-4 border-black p-6">
-                <p class="font-black text-lg mb-3">TickerPod Privacy Team</p>
-                <p class="text-base font-medium mb-2">
-                  <strong class="font-black">Email:</strong>
-                  <span class="bg-spotify-green px-2 py-1"
+              <div class="callout grey">
+                <p class="item-title">TickerPod Privacy Team</p>
+                <p>
+                  <strong class="b">Email:</strong>
+                  <span class="mark"
                     >privacy@tickerpod.ai</span
                   >
                 </p>
-                <p class="text-base font-medium">
-                  <strong class="font-black">Response Time:</strong> We aim to
+                <p>
+                  <strong class="b">Response Time:</strong> We aim to
                   respond to all privacy inquiries within 30 days.
                 </p>
               </div>
             </section>
 
             <!-- CTA Section -->
-            <div
-              class="mt-12 p-8 neo-border-green bg-gradient-to-br from-green-50 to-white"
+            <div class="card green end"
             >
-              <p class="text-xl font-black uppercase mb-4">
+              <p class="item-title">
                 Questions About Your Privacy?
               </p>
-              <p class="text-base font-medium mb-6">
+              <p>
                 We're here to help. Contact our privacy team or return to the
                 main site to learn more about TickerPod.
               </p>
-              <div class="flex flex-col sm:flex-row gap-4">
+              <div class="actions">
                 <a
-                  href="index.html"
-                  class="inline-flex items-center justify-center h-12 px-6 bg-black text-white text-base font-black uppercase neo-btn"
+                  href="index.html" class="btn"
                 >
                   Back to Home
                 </a>
                 <a
-                  href="terms.html"
-                  class="inline-flex items-center justify-center h-12 px-6 bg-white text-black text-base font-black uppercase neo-btn"
+                  href="terms.html" class="btn white"
                 >
                   View Terms of Service
                 </a>
@@ -646,37 +579,19 @@
         </div>
       </main>
 
-      <!-- Footer -->
-      <footer class="border-t-6 border-black bg-white">
-        <div
-          class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6"
-        >
-          <div class="flex items-center gap-3">
-            <img
-              src="simple_tickerpod_logo.png"
-              alt="Tickerpod Logo"
-              class="h-8 w-auto"
-              style="filter: contrast(2)"
-            />
-            <p class="text-base font-black uppercase">
-              © 2025 TICKERPOD. ALL RIGHTS RESERVED.
-            </p>
-          </div>
-          <div class="flex items-center gap-4 text-sm font-bold uppercase">
-            <a href="privacy.html" class="hover:underline decoration-4"
-              >Privacy Policy</a
-            >
-            <span>|</span>
-            <a href="terms.html" class="hover:underline decoration-4"
-              >Terms of Service</a
-            >
-            <span>|</span>
-            <a href="support.html" class="hover:underline decoration-4"
-              >Support</a
-            >
-          </div>
-        </div>
-      </footer>
-    </div>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p style="margin:0;font-weight:700">© 2026 TICKERPOD. All rights reserved.</p>
+        <nav aria-label="Footer">
+          <a class="social" href="https://www.linkedin.com/company/tickerpod/" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <span class="sr-only">LinkedIn</span>
+          </a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/support">Support</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

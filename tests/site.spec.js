@@ -241,3 +241,43 @@ test.describe('no string-evaluating scripts', () => {
     })
   }
 })
+
+test.describe('legal and support pages match the homepage', () => {
+  for (const name of ['privacy.html', 'terms.html', 'support.html']) {
+    test(`/${name} shares the homepage look and fits a phone screen`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 800 })
+      await page.goto(`/${name}`)
+      await expect(page.locator('link[href="styles.css"]')).toHaveCount(1)
+      await expect(page.locator('header.site-header .brand')).toHaveText('TICKERPOD')
+      await expect(page.locator('header.site-header a[href="/#signup"]')).toBeVisible()
+      await expect(page.locator('footer.site-footer a.social')).toHaveAttribute('href', 'https://www.linkedin.com/company/tickerpod/')
+      await expect(page.locator('footer.site-footer')).toContainText('© 2026 TICKERPOD')
+      for (const href of ['/privacy', '/terms', '/support']) {
+        await expect(page.locator(`footer.site-footer a[href="${href}"]`)).toBeVisible()
+      }
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(overflow).toBeLessThanOrEqual(0)
+    })
+  }
+
+  for (const [name, width] of [['', 375], ['', 320], ['privacy.html', 320], ['terms.html', 320], ['support.html', 320]]) {
+    test(`/${name} header button stays on one line at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 })
+      await page.goto(`/${name}`)
+      const box = await page.locator('header.site-header .btn').boundingBox()
+      expect(box.height).toBeLessThan(48)
+      expect(box.x + box.width).toBeLessThanOrEqual(width)
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(overflow).toBeLessThanOrEqual(0)
+    })
+  }
+})
+
+test('terms say the account can be deleted in the app, like privacy and support', async ({ page }) => {
+  await page.goto('/terms.html')
+  const main = page.locator('main')
+  await expect(main).toContainText('You can delete your account at any time in the app under Settings → Delete Account.')
+  await expect(main).toContainText('Deleting your account does not cancel an Apple subscription')
+  await expect(main).not.toContainText('To delete your account and data, contact us')
+  await expect(main).toContainText('Last Updated: December 2, 2026')
+})

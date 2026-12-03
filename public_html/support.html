@@ -3,103 +3,75 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support - TickerPod</title>
+    <meta name="description" content="Get help with TickerPod." />
+    <link rel="icon" href="tickerpod_logo.png" type="image/png" />
     <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800;900&family=Inter:wght@400;500;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
-      rel="stylesheet"
-    />
-    <title>Support - Tickerpod</title>
-    <link href="tickerpod_logo.png" rel="icon" type="image/png" />
-    <link href="legal.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+    <link href="styles.css" rel="stylesheet" />
   </head>
-  <body class="bg-white text-black">
-    <div class="relative flex h-auto min-h-screen w-full flex-col">
-      <!-- Header -->
-      <header
-        class="sticky top-0 z-50 flex items-center justify-between bg-white px-4 sm:px-6 lg:px-10 py-6 border-b-6 border-black"
-      >
-        <div class="flex items-center gap-3 text-black">
-          <img
-            src="simple_tickerpod_logo.png"
-            alt="Tickerpod Logo"
-            class="h-10 w-auto"
-            style="filter: contrast(2)"
-          />
-          <h1 class="text-3xl font-black tracking-tighter neo-text-impact">
-            TICKERPOD
-          </h1>
-        </div>
-        <div class="flex items-center gap-4">
-          <a
-            class="inline-flex items-center justify-center h-12 px-6 bg-black text-white text-base font-black uppercase neo-btn"
-            href="index.html"
-            >Back to Home</a
-          >
-        </div>
-      </header>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
 
-      <!-- Main Content -->
-      <main class="flex-1 py-12 md:py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div class="max-w-4xl mx-auto">
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="TickerPod home">
+          <img src="tickerpod_logo.png" alt="" width="36" height="36" />
+          <span>TICKER<b>POD</b></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a class="hide-small" href="/#listen">Listen</a>
+          <a class="hide-small" href="/#how-it-works">How it works</a>
+          <a class="btn small green" href="/#signup">Join the waitlist</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="doc-main support">
+        <div class="wrap narrow">
           <!-- Title Card -->
-          <div
-            class="neo-border-black bg-white p-8 md:p-12 mb-8"
-            style="
-              background: linear-gradient(
-                135deg,
-                rgba(30, 215, 96, 0.05) 0%,
-                rgba(255, 255, 255, 1) 100%
-              );
-            "
+          <div class="card doc-title"
           >
-            <h1 class="text-4xl md:text-5xl font-black mb-4 neo-text-impact">
+            <h1>
               Support
             </h1>
-            <p class="text-base md:text-lg font-medium leading-relaxed">
+            <p>
               Need help with TickerPod? Email us and we'll get back to you,
               usually within 2 business days.
             </p>
             <a
-              href="mailto:support@tickerpod.ai"
-              class="mt-6 inline-flex items-center justify-center h-12 px-6 bg-black text-white text-base font-black uppercase neo-btn"
+              href="mailto:support@tickerpod.ai" class="btn green top"
               >support@tickerpod.ai</a
             >
           </div>
 
           <!-- Content Card -->
-          <div class="neo-border-black bg-white p-8 md:p-12">
+          <div class="card doc">
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 How do I restore my subscription?
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
+              <p>
                 Open the upgrade screen in the app and tap
-                <span class="font-black">Restore Purchases</span>. Make sure
+                <span class="b">Restore Purchases</span>. Make sure
                 you're signed in to the same Apple ID you used to subscribe.
               </p>
             </section>
 
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 How do I cancel?
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
+              <p>
                 Subscriptions are billed through Apple. On your iPhone, open
-                <span class="font-black">Settings &rarr; your name &rarr;
+                <span class="b">Settings &rarr; your name &rarr;
                 Subscriptions &rarr; TickerPod</span> and tap Cancel
                 Subscription. You keep Pro access until the end of the current
                 billing period. Refunds are handled by Apple at
                 <a
                   href="https://reportaproblem.apple.com"
-                  class="underline decoration-4"
                   >reportaproblem.apple.com</a
                 >.
               </p>
@@ -107,24 +79,22 @@
 
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 How many episodes can I make?
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
+              <p>
                 Pro includes up to 30 episodes per month. Your count and reset
                 date are shown in the app under
-                <span class="font-black">Settings</span>.
+                <span class="b">Settings</span>.
               </p>
             </section>
 
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 My episode failed or the audio won't play
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
+              <p>
                 Try generating the episode again. If it keeps failing, email us
                 with the tickers you picked and roughly when you tried, and
                 we'll look into it.
@@ -133,12 +103,11 @@
 
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 How do I delete my account?
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
-                In the app, go to <span class="font-black">Settings &rarr;
+              <p>
+                In the app, go to <span class="b">Settings &rarr;
                 Delete Account</span>. This permanently deletes your account and
                 episodes. Deleting your account doesn't cancel an Apple
                 subscription, so cancel that first (see above).
@@ -147,16 +116,15 @@
 
             <section class="legal-section">
               <h2
-                class="text-2xl font-black uppercase mb-4 border-b-4 border-black pb-2"
               >
                 Is this financial advice?
               </h2>
-              <p class="text-base md:text-lg font-medium leading-relaxed">
+              <p>
                 No. TickerPod episodes are AI-generated summaries for
                 informational purposes only. They can contain errors, so check
                 the linked sources and do your own research before making any
                 investment decision. See our
-                <a href="terms.html" class="underline decoration-4"
+                <a href="terms.html"
                   >Terms of Service</a
                 >.
               </p>
@@ -165,37 +133,19 @@
         </div>
       </main>
 
-      <!-- Footer -->
-      <footer class="border-t-6 border-black bg-white">
-        <div
-          class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6"
-        >
-          <div class="flex items-center gap-3">
-            <img
-              src="simple_tickerpod_logo.png"
-              alt="Tickerpod Logo"
-              class="h-8 w-auto"
-              style="filter: contrast(2)"
-            />
-            <p class="text-base font-black uppercase">
-              © 2025 TICKERPOD. ALL RIGHTS RESERVED.
-            </p>
-          </div>
-          <div class="flex items-center gap-4 text-sm font-bold uppercase">
-            <a href="privacy.html" class="hover:underline decoration-4"
-              >Privacy Policy</a
-            >
-            <span>|</span>
-            <a href="terms.html" class="hover:underline decoration-4"
-              >Terms of Service</a
-            >
-            <span>|</span>
-            <a href="support.html" class="hover:underline decoration-4"
-              >Support</a
-            >
-          </div>
-        </div>
-      </footer>
-    </div>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p style="margin:0;font-weight:700">© 2026 TICKERPOD. All rights reserved.</p>
+        <nav aria-label="Footer">
+          <a class="social" href="https://www.linkedin.com/company/tickerpod/" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <span class="sr-only">LinkedIn</span>
+          </a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/support">Support</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>
