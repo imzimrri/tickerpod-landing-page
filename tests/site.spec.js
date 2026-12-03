@@ -272,3 +272,12 @@ test.describe('legal and support pages match the homepage', () => {
     })
   }
 })
+
+test('terms say the account can be deleted in the app, like privacy and support', async ({ page }) => {
+  await page.goto('/terms.html')
+  const main = page.locator('main')
+  await expect(main).toContainText('You can delete your account at any time in the app under Settings → Delete Account.')
+  await expect(main).toContainText('Deleting your account does not cancel an Apple subscription')
+  await expect(main).not.toContainText('To delete your account and data, contact us')
+  await expect(main).toContainText('Last Updated: December 2, 2026')
+})
