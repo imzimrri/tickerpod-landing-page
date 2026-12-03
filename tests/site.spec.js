@@ -155,4 +155,26 @@ test.describe('signup form', () => {
     await page.waitForTimeout(6500)
     await expect(page.locator('#signup-message')).toContainText('Almost done')
   })
+
+  test('a plain-text 429 from the firewall gets a clear message', async ({ page }) => {
+    await page.route('**/api/subscribe', (route) =>
+      route.fulfill({ status: 429, contentType: 'text/plain', body: 'Too Many Requests' }),
+    )
+    await page.goto('/')
+    await page.fill('#signup-email', 'sam@example.com')
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toHaveText('Too many signups right now. Please try again in a minute.')
+    await expect(page.locator('#signup-submit')).toBeEnabled()
+  })
+
+  test('a non-JSON server error page does not break the form', async ({ page }) => {
+    await page.route('**/api/subscribe', (route) =>
+      route.fulfill({ status: 502, contentType: 'text/html', body: '<h1>Bad gateway</h1>' }),
+    )
+    await page.goto('/')
+    await page.fill('#signup-email', 'sam@example.com')
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toHaveText('Something went wrong. Please try again.')
+    await expect(page.locator('#signup-submit')).toBeEnabled()
+  })
 })

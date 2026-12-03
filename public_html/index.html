@@ -503,7 +503,11 @@
                             }),
                           })
                             .then(function (response) {
-                              return response.json().then(function (data) {
+                              // The firewall's own blocks are plain text, not JSON
+                              return response.json().catch(function () { return {} }).then(function (data) {
+                                if (response.status === 429 && !data.message) {
+                                  data.message = "Too many signups right now. Please try again in a minute."
+                                }
                                 return { ok: response.ok, data: data }
                               })
                             })
