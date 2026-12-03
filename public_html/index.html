@@ -469,16 +469,29 @@
                         var message = document.getElementById("signup-message")
                         var button = document.getElementById("signup-submit")
                         var shownAt = Date.now()
+                        var clearTimer
+                        // Errors fade after 5 seconds; a success message stays.
+                        function say(text, isError) {
+                          clearTimeout(clearTimer)
+                          message.textContent = text
+                          if (isError) {
+                            clearTimer = setTimeout(function () { message.textContent = "" }, 5000)
+                          }
+                        }
+                        form.addEventListener("input", function () {
+                          clearTimeout(clearTimer)
+                          message.textContent = ""
+                        })
                         form.addEventListener("submit", function (event) {
                           event.preventDefault()
                           var email = form.email.value.trim()
                           if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-                            message.textContent = "Please enter a valid email address."
+                            say("Please enter a valid email address.", true)
                             form.email.focus()
                             return
                           }
                           button.disabled = true
-                          message.textContent = "Saving..."
+                          say("Saving...", false)
                           fetch("/api/subscribe", {
                             method: "POST",
                             headers: { "Content-Type": "application/json" },
@@ -495,12 +508,12 @@
                               })
                             })
                             .then(function (result) {
-                              message.textContent = result.data.message || "Something went wrong. Please try again."
+                              say(result.data.message || "Something went wrong. Please try again.", !result.ok)
                               if (result.ok) form.reset()
                               button.disabled = false
                             })
                             .catch(function () {
-                              message.textContent = "Network problem. Please try again."
+                              say("Network problem. Please try again.", true)
                               button.disabled = false
                             })
                         })

@@ -131,4 +131,28 @@ test.describe('signup form', () => {
     await expect(page.locator('#signup-message')).toHaveText("You're on the list!")
     expect(typeof body.elapsedMs).toBe('number')
   })
+
+  test('an error message fades after 5 seconds and clears when typing', async ({ page }) => {
+    await page.goto('/')
+    await page.fill('#signup-email', 'abc')
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toHaveText('Please enter a valid email address.')
+    await expect(page.locator('#signup-message')).toHaveText('', { timeout: 7000 })
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toHaveText('Please enter a valid email address.')
+    await page.fill('#signup-email', 'abcd')
+    await expect(page.locator('#signup-message')).toHaveText('')
+  })
+
+  test('a success message stays on screen', async ({ page }) => {
+    await page.route('**/api/subscribe', (route) =>
+      route.fulfill({ status: 200, json: { message: 'Almost done! Check your email and click the link to confirm your signup.' } }),
+    )
+    await page.goto('/')
+    await page.fill('#signup-email', 'sam@example.com')
+    await page.click('#signup-submit')
+    await expect(page.locator('#signup-message')).toContainText('Almost done')
+    await page.waitForTimeout(6500)
+    await expect(page.locator('#signup-message')).toContainText('Almost done')
+  })
 })
