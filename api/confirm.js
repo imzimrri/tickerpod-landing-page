@@ -3,7 +3,7 @@
 //
 // Vercel environment variables: RESEND_API_KEY, SIGNUP_SECRET,
 // RESEND_SEGMENT_ID (optional).
-import { readToken } from './_token.js'
+import { inspectToken } from './_token.js'
 
 function page(res, status, title, text) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
@@ -26,9 +26,13 @@ export default async function handler(req, res) {
     return page(res, 500, 'Something went wrong', 'We could not confirm your signup right now. Please try again later.')
   }
 
-  const signup = readToken(req.query?.token, secret)
-  if (!signup) {
-    return page(res, 400, 'This link has expired', 'The confirmation link is invalid or older than 24 hours. Please sign up again on the home page.')
+  // Vercel gives req.query; fall back to parsing the address in case it is missing.
+  const token = req.query?.token ?? new URL(req.url ?? '', 'https://placeholder.invalid').searchParams.get('token')
+  const signup = inspectToken(token, secret)
+  if (!signup.ok) {
+    // Log the reason only, never the token.
+    console.error('[confirm] link rejected:', signup.reason, 'length:', typeof token === 'string' ? token.length : 'none')
+    return page(res, 400, 'This link has expired', `The confirmation link is invalid or older than 24 hours. Please sign up again on the home page. <small style="color:#666">(code: ${signup.reason})</small>`)
   }
 
   // Never send `unsubscribed`: an existing contact who opted out must stay opted out.

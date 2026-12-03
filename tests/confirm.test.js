@@ -56,3 +56,15 @@ test('only GET is allowed and a missing secret is handled', async () => {
   const r = await call({ token: 'x', env: { SIGNUP_SECRET: '' } })
   assert.equal(r.status, 500)
 })
+
+test('a rejected link says why, without echoing the token', async () => {
+  const forged = makeToken({ email: 'a@b.co' }, 'a-different-secret')
+  const r = await call({ token: forged })
+  assert.equal(r.status, 400)
+  assert.match(r.html, /code: bad-signature/)
+  assert.ok(!r.html.includes(forged))
+  assert.match((await call({ token: undefined })).html, /code: missing/)
+  assert.match((await call({ token: 'garbage' })).html, /code: malformed/)
+  const expired = makeToken({ email: 'a@b.co' }, SECRET, Date.now() - 2 * 24 * 60 * 60 * 1000)
+  assert.match((await call({ token: expired })).html, /code: expired/)
+})
