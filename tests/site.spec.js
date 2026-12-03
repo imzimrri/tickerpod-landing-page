@@ -178,3 +178,49 @@ test.describe('signup form', () => {
     await expect(page.locator('#signup-submit')).toBeEnabled()
   })
 })
+
+test.describe('sample player', () => {
+  test('shows a labeled sample with its real recording date and the disclaimer', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('[data-ep-title]')).not.toHaveText('Loading…')
+    await expect(page.locator('[data-ep-meta]')).toContainText(/Sample briefing · recorded [A-Z][a-z]+ \d{1,2}, 20\d\d/)
+    await expect(page.locator('#listen')).toContainText('not investment advice')
+    await expect(page.locator('[data-list] button')).toHaveCount(2)
+  })
+
+  test('the daily pick changes with the date and is stable within a day', async ({ page }) => {
+    await page.goto('/')
+    const picks = await page.evaluate(() => {
+      const f = window.__pickForToday
+      return [f(2, new Date(2026, 11, 2)), f(2, new Date(2026, 11, 2, 23, 59)), f(2, new Date(2026, 11, 3)), f(5, new Date(2026, 0, 1))]
+    })
+    expect(picks[0]).toBe(picks[1])
+    expect(picks[2]).not.toBe(picks[0])
+    for (const p of picks) expect(p).toBeGreaterThanOrEqual(0)
+  })
+
+  test('choosing another sample switches the title', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('[data-ep-title]')).not.toHaveText('Loading…')
+    const first = await page.locator('[data-ep-title]').textContent()
+    const other = page.locator('[data-list] button:not([aria-current="true"])').first()
+    await other.click()
+    await expect(page.locator('[data-ep-title]')).not.toHaveText(first)
+  })
+
+  test('every listed episode file exists', async ({ page, request }) => {
+    await page.goto('/')
+    const manifest = await (await request.get('/episodes/manifest.json')).json()
+    for (const episode of manifest.episodes) {
+      const response = await request.get('/' + episode.file)
+      expect(response.ok(), episode.file).toBe(true)
+      expect(episode.recorded).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
+  })
+
+  test('a missing manifest shows a friendly message', async ({ page }) => {
+    await page.route('**/episodes/manifest.json', (route) => route.fulfill({ status: 404, body: 'no' }))
+    await page.goto('/')
+    await expect(page.locator('[data-error]')).toContainText('could not be loaded')
+  })
+})

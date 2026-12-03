@@ -1,0 +1,21 @@
+{
+  "note": "To add an episode: copy the audio file into this folder, then add an entry below (newest first). Dates are the real recording dates and are shown on the page.",
+  "episodes": [
+    {
+      "id": "2025-12-12-diversified-portfolio",
+      "title": "A diversified portfolio, one briefing",
+      "recorded": "2025-12-12",
+      "file": "episodes/2025-12-12-diversified-portfolio.m4a",
+      "tickers": ["AAPL", "WDAY", "GOOGL", "AMZN", "AVGO", "NFLX", "COST", "VICI", "MA"],
+      "description": "A nine-stock portfolio turned into one focused briefing: earnings, filings, macro data and price moves that mattered that week."
+    },
+    {
+      "id": "2025-10-15-top-5-stocks",
+      "title": "Update: the top 5 stocks",
+      "recorded": "2025-10-15",
+      "file": "episodes/2025-10-15-top-5-stocks.mp3",
+      "tickers": [],
+      "description": "A short market update on five stocks, the way TickerPod narrates it."
+    }
+  ]
+}
