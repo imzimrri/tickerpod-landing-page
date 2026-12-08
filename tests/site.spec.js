@@ -281,3 +281,28 @@ test('terms say the account can be deleted in the app, like privacy and support'
   await expect(main).not.toContainText('To delete your account and data, contact us')
   await expect(main).toContainText('Last Updated: December 2, 2026')
 })
+
+// Google Play requires a public page that names the app, gives the steps to
+// delete an account, offers a way to ask without the app, and says what is
+// deleted and kept.
+test.describe('account deletion page', () => {
+  test('explains in-app deletion, a no-app request, and what is deleted and kept', async ({ page }) => {
+    const response = await page.goto('/delete-account.html')
+    expect(response.status()).toBe(200)
+    await expect(page.locator('h1')).toHaveText(/Delete Your Account/i)
+    await expect(page.locator('main')).toContainText('TickerPod')
+    await expect(page.locator('#in-the-app')).toContainText('Settings')
+    await expect(page.locator('#by-email a[href^="mailto:support@tickerpod.ai"]')).toBeVisible()
+    await expect(page.locator('#what-is-deleted')).toContainText('stock lists')
+    await expect(page.locator('#what-is-kept')).toContainText("subscription isn't cancelled")
+  })
+
+  test('is linked from the support page and every footer', async ({ page }) => {
+    await page.goto('/support.html')
+    await expect(page.locator('main a[href="delete-account.html"]')).toBeVisible()
+    for (const path of ['/', '/privacy.html', '/terms.html', '/support.html', '/delete-account.html']) {
+      await page.goto(path)
+      await expect(page.locator('footer a[href="/delete-account"]'), path).toBeVisible()
+    }
+  })
+})
