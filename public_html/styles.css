@@ -38,6 +38,7 @@ a { color: inherit; }
 .nav a { font-weight: 700; text-transform: uppercase; font-size: .85rem; letter-spacing: .04em; text-decoration: none; }
 .nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 40rem) { .nav .hide-small { display: none; } }
+@media (max-width: 480px) { .nav .nav-try { display: none; } }
 .nav .btn { white-space: nowrap; }
 
 /* Buttons */
