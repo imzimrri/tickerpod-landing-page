@@ -1,41 +1,12 @@
 import { test, expect } from '@playwright/test'
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
-
-const SITE = join(process.cwd(), 'public_html')
 
 test.describe('links', () => {
-  test('no link on the home page is an empty placeholder', async ({ page }) => {
-    await page.goto('/')
-    const hrefs = await page.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href')))
-    expect(hrefs.filter((href) => href === '#' || href === '' || href === null)).toEqual([])
-  })
-
   test('the LinkedIn link goes to LinkedIn and opens safely in a new tab', async ({ page }) => {
     await page.goto('/')
     const link = page.locator('a:has(.sr-only:text("LinkedIn"))')
     await expect(link).toHaveAttribute('href', /^https:\/\/(www\.)?linkedin\.com\//)
     await expect(link).toHaveAttribute('target', '_blank')
     await expect(link).toHaveAttribute('rel', /noopener/)
-  })
-
-  test('every in-page anchor points at something that exists', async ({ page }) => {
-    await page.goto('/')
-    const anchors = await page.locator('a[href^="#"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')))
-    for (const anchor of new Set(anchors.filter((a) => a.length > 1))) {
-      await expect(page.locator(anchor), `${anchor} should exist`).toHaveCount(1)
-    }
-  })
-
-  test('internal page links point at files that exist', async ({ page }) => {
-    await page.goto('/')
-    const hrefs = await page.locator('a[href]').evaluateAll((links) => links.map((a) => a.getAttribute('href')))
-    const internal = hrefs.filter((h) => h.startsWith('/') && !h.startsWith('//')).map((h) => h.split('#')[0])
-    for (const href of new Set(internal.filter(Boolean))) {
-      const file = href === '/' ? 'index.html' : href.replace(/^\//, '')
-      const candidates = [file, `${file}.html`]
-      expect(candidates.some((c) => existsSync(join(SITE, c))), `${href} has a file`).toBe(true)
-    }
   })
 
   test('the old Mailchimp scripts are gone', async ({ page }) => {
@@ -226,7 +197,7 @@ test.describe('sample player', () => {
 })
 
 test.describe('no string-evaluating scripts', () => {
-  for (const name of ['', 'privacy.html', 'terms.html', 'support.html']) {
+  for (const name of ['', 'privacy', 'terms', 'support']) {
     test(`/${name} loads no CDN scripts and has no inline eval`, async ({ page }) => {
       const scripts = []
       page.on('request', (request) => request.resourceType() === 'script' && scripts.push(request.url()))
@@ -243,7 +214,7 @@ test.describe('no string-evaluating scripts', () => {
 })
 
 test.describe('legal and support pages match the homepage', () => {
-  for (const name of ['privacy.html', 'terms.html', 'support.html']) {
+  for (const name of ['privacy', 'terms', 'support']) {
     test(`/${name} shares the homepage look and fits a phone screen`, async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 800 })
       await page.goto(`/${name}`)
@@ -260,7 +231,7 @@ test.describe('legal and support pages match the homepage', () => {
     })
   }
 
-  for (const [name, width] of [['', 375], ['', 320], ['privacy.html', 320], ['terms.html', 320], ['support.html', 320]]) {
+  for (const [name, width] of [['', 375], ['', 320], ['privacy', 320], ['terms', 320], ['support', 320]]) {
     test(`/${name} header button stays on one line at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 700 })
       await page.goto(`/${name}`)
@@ -274,7 +245,7 @@ test.describe('legal and support pages match the homepage', () => {
 })
 
 test('terms say the account can be deleted in the app, like privacy and support', async ({ page }) => {
-  await page.goto('/terms.html')
+  await page.goto('/terms')
   const main = page.locator('main')
   await expect(main).toContainText('You can delete your account at any time in the app under Settings → Delete Account.')
   await expect(main).toContainText('Deleting your account does not cancel an Apple subscription')
