@@ -31,6 +31,31 @@ async function expectEpisode(demo, episode) {
   await expect(demo.locator('audio')).toHaveAttribute('src', episode.file)
 }
 
+async function expectSteps(demo) {
+  const steps = demo.getByRole('list', { name: 'How it works' }).getByRole('listitem')
+  await expect(steps).toHaveText([
+    'Pick 3 to 10 stocks you follow',
+    'We line up a briefing for them',
+    'Press play and listen',
+  ])
+  for (const step of await steps.all()) await expect(step).toBeVisible()
+  return steps
+}
+
+test('shows the three steps and marks the current screen at 1280px', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  const demo = demoFor(page)
+  const steps = await expectSteps(demo)
+  const current = steps.and(demo.locator('[aria-current="step"]'))
+  await expect(current).toHaveText(['Pick 3 to 10 stocks you follow'])
+  await pick(demo, ['AMZN', 'VICI', 'MA'])
+  await demo.getByRole('button', { name: 'Continue' }).click()
+  await expect(current).toHaveText(['We line up a briefing for them'])
+  await demo.getByRole('button', { name: 'Skip', exact: true }).click()
+  await expectEpisode(demo, match)
+  await expect(current).toHaveText(['Press play and listen'])
+})
+
 test('picks the greatest overlap and reports coverage and the recording date', async ({ page }) => {
   const demo = demoFor(page)
   await pick(demo, ['AMZN', 'VICI', 'MA', 'TSLA'])
@@ -160,6 +185,7 @@ test('the phone fits at 375px through the flow', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   const demo = demoFor(page)
   const noOverflow = () => expect(page.evaluate(() => document.documentElement.scrollWidth)).resolves.toBe(375)
+  await expectSteps(demo)
   await noOverflow()
   await pick(demo, ['AMZN', 'VICI', 'MA'])
   await demo.getByRole('button', { name: 'Continue' }).click()
