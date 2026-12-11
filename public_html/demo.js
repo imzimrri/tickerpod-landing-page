@@ -15,6 +15,7 @@
   const research = root.querySelector("[data-demo-research]")
   const result = root.querySelector("[data-demo-result]")
   const status = root.querySelector("[data-demo-status]")
+  const steps = root.querySelector(".demo-steps").children
   const playback = samples.bindPlayback(result, result.querySelector("audio"), "This sample could not be played.")
   const selected = new Set()
   const popularTickers = [
@@ -73,6 +74,11 @@
     empty.hidden = hasMatch
   }
 
+  function markCurrentStep(step) {
+    root.querySelector('.demo-steps [aria-current="step"]').removeAttribute("aria-current")
+    steps[step - 1].setAttribute("aria-current", "step")
+  }
+
   next.addEventListener("click", function () {
     if (next.disabled) return
     picker.hidden = true
@@ -82,6 +88,7 @@
     }
     research.querySelector("[data-demo-picked]").textContent = Array.from(selected).join(", ")
     research.hidden = false
+    markCurrentStep(2)
     status.textContent = "Research step started."
     entryFocus = research.querySelector("h3")
     entryFocus.focus()
@@ -113,6 +120,7 @@
     playback.select(best.episode.file, false)
     research.hidden = true
     result.hidden = false
+    markCurrentStep(3)
     status.textContent = "Sample briefing ready."
     entryFocus = heading
     entryFocus.focus()
