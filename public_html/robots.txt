@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tickerpod.ai/sitemap.xml
+Sitemap: https://www.tickerpod.ai/sitemap.xml
