@@ -2,17 +2,41 @@
 (function () {
   "use strict"
 
-  // ---------- Sample player ----------
-  var player = document.getElementById("player")
-  if (player) initPlayer(player)
+  // Both homepage players use the same static manifest and playback controls.
+  var manifestRequest
+  function loadEpisodes() {
+    if (!manifestRequest) {
+      manifestRequest = fetch("episodes/manifest.json")
+        .then(function (response) {
+          if (!response.ok) throw new Error("manifest " + response.status)
+          return response.json()
+        })
+        .then(function (data) {
+          var episodes = (data.episodes || []).filter(function (episode) {
+            return episode && episode.file && episode.title
+          })
+          if (!episodes.length) throw new Error("no episodes")
+          return episodes
+        })
+    }
+    return manifestRequest
+  }
 
-  function initPlayer(root) {
+  function formatDate(iso) {
+    var parts = String(iso || "").split("-")
+    if (parts.length !== 3) return ""
+    var date = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]))
+    return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+  }
+  function formatTime(seconds) {
+    if (!isFinite(seconds)) return "0:00"
+    var m = Math.floor(seconds / 60)
+    var s = Math.floor(seconds % 60)
+    return m + ":" + (s < 10 ? "0" : "") + s
+  }
+
+  function bindPlayback(root, audio, errorMessage) {
     var els = {
-      tag: root.querySelector("[data-ep-tag]"),
-      title: root.querySelector("[data-ep-title]"),
-      meta: root.querySelector("[data-ep-meta]"),
-      desc: root.querySelector("[data-ep-desc]"),
-      chips: root.querySelector("[data-ep-chips]"),
       play: root.querySelector("[data-play]"),
       back: root.querySelector("[data-back]"),
       forward: root.querySelector("[data-forward]"),
@@ -20,98 +44,21 @@
       seek: root.querySelector("[data-seek]"),
       now: root.querySelector("[data-now]"),
       total: root.querySelector("[data-total]"),
-      list: root.querySelector("[data-list]"),
-      error: root.querySelector("[data-error]"),
+      error: root.querySelector("[data-playback-error]"),
     }
-    var audio = new Audio()
-    audio.preload = "metadata"
-    var episodes = []
-    var todayIndex = 0
-    var currentIndex = 0
     var speeds = [1, 1.25, 1.5, 2, 0.75]
     var speedIndex = 0
+    audio.preload = "metadata"
 
-    fetch("episodes/manifest.json")
-      .then(function (response) {
-        if (!response.ok) throw new Error("manifest " + response.status)
-        return response.json()
-      })
-      .then(function (data) {
-        episodes = (data.episodes || []).filter(function (e) { return e && e.file && e.title })
-        if (!episodes.length) throw new Error("no episodes")
-        todayIndex = pickForToday(episodes.length, new Date())
-        buildList()
-        select(todayIndex, false)
-      })
-      .catch(function () {
-        els.error.hidden = false
-        els.error.textContent = "The sample briefings could not be loaded right now. Please try again later."
-        root.classList.add("is-empty")
-      })
-
-    // The same visitor-local day gives the same episode; it moves on at local midnight.
-    function pickForToday(count, now) {
-      var dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000)
-      return ((dayNumber % count) + count) % count
-    }
-    window.__pickForToday = pickForToday
-
-    function formatDate(iso) {
-      var parts = String(iso || "").split("-")
-      if (parts.length !== 3) return ""
-      var date = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]))
-      return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
-    }
-    function formatTime(seconds) {
-      if (!isFinite(seconds)) return "0:00"
-      var m = Math.floor(seconds / 60)
-      var s = Math.floor(seconds % 60)
-      return m + ":" + (s < 10 ? "0" : "") + s
-    }
-
-    function buildList() {
-      els.list.innerHTML = ""
-      episodes.forEach(function (episode, index) {
-        var item = document.createElement("li")
-        var button = document.createElement("button")
-        button.type = "button"
-        var strong = document.createElement("strong")
-        strong.textContent = episode.title
-        var small = document.createElement("small")
-        small.textContent = "Recorded " + formatDate(episode.recorded) + (index === todayIndex ? " · Today's sample" : "")
-        button.appendChild(strong)
-        button.appendChild(small)
-        button.addEventListener("click", function () { select(index, true) })
-        item.appendChild(button)
-        els.list.appendChild(item)
-      })
-    }
-
-    function select(index, autoplay) {
-      currentIndex = index
-      var episode = episodes[index]
+    function select(file, autoplay) {
       audio.pause()
-      audio.src = episode.file
+      audio.src = file
       audio.playbackRate = speeds[speedIndex]
-      els.tag.textContent = index === todayIndex ? "Today's sample" : "Sample"
-      els.title.textContent = episode.title
-      els.meta.textContent = "Sample briefing · recorded " + formatDate(episode.recorded)
-      els.desc.textContent = episode.description || ""
-      els.chips.innerHTML = ""
-      ;(episode.tickers || []).forEach(function (ticker) {
-        var chip = document.createElement("li")
-        chip.textContent = ticker
-        els.chips.appendChild(chip)
-      })
       els.error.hidden = true
       els.seek.value = 0
       els.now.textContent = "0:00"
       els.total.textContent = "0:00"
       setPlaying(false)
-      Array.prototype.forEach.call(els.list.querySelectorAll("button"), function (button, i) {
-        if (i === index) button.setAttribute("aria-current", "true")
-        else button.removeAttribute("aria-current")
-      })
       if (autoplay) audio.play().catch(function () {})
     }
 
@@ -124,8 +71,8 @@
       if (audio.paused) audio.play().catch(function () {})
       else audio.pause()
     })
-    els.back.addEventListener("click", function () { audio.currentTime = Math.max(0, audio.currentTime - 10) })
-    els.forward.addEventListener("click", function () {
+    if (els.back) els.back.addEventListener("click", function () { audio.currentTime = Math.max(0, audio.currentTime - 10) })
+    if (els.forward) els.forward.addEventListener("click", function () {
       audio.currentTime = Math.min(audio.duration || audio.currentTime + 10, audio.currentTime + 10)
     })
     els.speed.addEventListener("click", function () {
@@ -146,8 +93,92 @@
     })
     audio.addEventListener("error", function () {
       els.error.hidden = false
-      els.error.textContent = "This sample could not be played. Please try another one."
+      els.error.textContent = errorMessage
     })
+
+    return { select: select }
+  }
+
+  window.TickerPodSamples = {
+    loadEpisodes: loadEpisodes,
+    formatDate: formatDate,
+    bindPlayback: bindPlayback,
+  }
+
+  // ---------- Sample player ----------
+  var player = document.getElementById("player")
+  if (player) initPlayer(player)
+
+  function initPlayer(root) {
+    var els = {
+      tag: root.querySelector("[data-ep-tag]"),
+      title: root.querySelector("[data-ep-title]"),
+      meta: root.querySelector("[data-ep-meta]"),
+      desc: root.querySelector("[data-ep-desc]"),
+      chips: root.querySelector("[data-ep-chips]"),
+      list: root.querySelector("[data-list]"),
+      error: root.querySelector("[data-error]"),
+    }
+    var playback = bindPlayback(root, new Audio(), "This sample could not be played. Please try another one.")
+    var episodes = []
+    var todayIndex = 0
+
+    loadEpisodes()
+      .then(function (samples) {
+        episodes = samples
+        todayIndex = pickForToday(episodes.length, new Date())
+        buildList()
+        select(todayIndex, false)
+      })
+      .catch(function () {
+        els.error.hidden = false
+        els.error.textContent = "The sample briefings could not be loaded right now. Please try again later."
+        root.classList.add("is-empty")
+      })
+
+    // The same visitor-local day gives the same episode; it moves on at local midnight.
+    function pickForToday(count, now) {
+      var dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000)
+      return ((dayNumber % count) + count) % count
+    }
+    window.__pickForToday = pickForToday
+
+    function buildList() {
+      els.list.innerHTML = ""
+      episodes.forEach(function (episode, index) {
+        var item = document.createElement("li")
+        var button = document.createElement("button")
+        button.type = "button"
+        var strong = document.createElement("strong")
+        strong.textContent = episode.title
+        var small = document.createElement("small")
+        small.textContent = "Recorded " + formatDate(episode.recorded) + (index === todayIndex ? " · Today's sample" : "")
+        button.appendChild(strong)
+        button.appendChild(small)
+        button.addEventListener("click", function () { select(index, true) })
+        item.appendChild(button)
+        els.list.appendChild(item)
+      })
+    }
+
+    function select(index, autoplay) {
+      var episode = episodes[index]
+      els.tag.textContent = index === todayIndex ? "Today's sample" : "Sample"
+      els.title.textContent = episode.title
+      els.meta.textContent = "Sample briefing · recorded " + formatDate(episode.recorded)
+      els.desc.textContent = episode.description || ""
+      els.chips.innerHTML = ""
+      ;(episode.tickers || []).forEach(function (ticker) {
+        var chip = document.createElement("li")
+        chip.textContent = ticker
+        els.chips.appendChild(chip)
+      })
+      playback.select(episode.file, autoplay)
+      Array.prototype.forEach.call(els.list.querySelectorAll("button"), function (button, i) {
+        if (i === index) button.setAttribute("aria-current", "true")
+        else button.removeAttribute("aria-current")
+      })
+    }
   }
 
   // ---------- Signup form ----------

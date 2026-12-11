@@ -9,6 +9,7 @@
     <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
     <link href="styles.css" rel="stylesheet" />
+    <link href="demo.css" rel="stylesheet" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -20,6 +21,7 @@
           <span>TICKER<b>POD</b></span>
         </a>
         <nav class="nav" aria-label="Main">
+          <a class="nav-try" href="#try">Try it</a>
           <a class="hide-small" href="#listen">Listen</a>
           <a class="hide-small" href="#how-it-works">How it works</a>
           <a class="btn small green" href="#signup">Join the waitlist</a>
@@ -37,6 +39,7 @@
               podcast you can listen to on your commute, at the gym, or while you cook.
             </p>
             <div class="hero-actions">
+              <a class="btn green" href="#try">Try it</a>
               <a class="btn green" href="#listen">Hear a sample</a>
               <a class="btn white" href="#signup">Join the waitlist</a>
             </div>
@@ -66,6 +69,59 @@
         </div>
       </section>
 
+      <section class="section" id="try" aria-labelledby="try-title">
+        <div class="wrap demo-layout">
+          <div>
+            <h2 class="title" id="try-title">Try it</h2>
+            <p class="sub">Choose your stocks and hear a recorded sample briefing.</p>
+          </div>
+          <div class="demo-phone">
+            <div class="demo-screen">
+              <p class="sr-only" aria-live="polite" data-demo-status></p>
+              <div data-demo-picker>
+                <h3 tabindex="-1">Pick your stocks</h3>
+                <p>Choose 3 to 10 tickers.</p>
+                <label class="field" for="demo-search">Search tickers</label>
+                <input type="search" id="demo-search" autocomplete="off" />
+                <p class="demo-count" aria-live="polite" data-demo-count>0 selected</p>
+                <div class="demo-chips" role="group" aria-label="Stock tickers" data-demo-chips></div>
+                <p data-demo-empty hidden>No matching tickers.</p>
+                <p data-demo-load-error hidden role="alert">The stock list could not be loaded. Please try again later.</p>
+                <button class="btn green" type="button" data-demo-continue disabled>Continue</button>
+              </div>
+              <div data-demo-research hidden>
+                <h3 tabindex="-1">Researching your stocks…</h3>
+                <p data-demo-picked></p>
+                <div class="demo-progress" aria-hidden="true"></div>
+                <button class="btn white" type="button" data-demo-skip>Skip</button>
+              </div>
+              <div data-demo-result hidden>
+                <h3 tabindex="-1" data-demo-title></h3>
+                <p data-demo-note></p>
+                <dl class="demo-coverage">
+                  <div><dt>Covers:</dt> <dd data-demo-covered></dd></div>
+                  <div><dt>Does not cover:</dt> <dd data-demo-uncovered></dd></div>
+                </dl>
+                <audio></audio>
+                <label class="sr-only" for="demo-seek">Seek</label>
+                <input id="demo-seek" type="range" min="0" max="1000" value="0" data-seek />
+                <div class="time"><span data-now>0:00</span><span data-total>0:00</span></div>
+                <div class="controls">
+                  <button class="btn green" type="button" data-play aria-pressed="false">Play</button>
+                  <button class="btn small white" type="button" data-speed aria-label="Playback speed">1x</button>
+                </div>
+                <p data-playback-error hidden role="alert"></p>
+                <p class="notice">
+                  Sample briefings are for information only. They are not investment advice, and
+                  past market news does not predict future results.
+                </p>
+                <a class="btn green" href="#signup">Join the waitlist</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section alt" id="listen" aria-labelledby="listen-title">
         <div class="wrap">
           <h2 class="title" id="listen-title">Hear a sample briefing</h2>
@@ -90,7 +146,7 @@
                 <button class="btn small white" type="button" data-forward aria-label="Forward 10 seconds">+10s</button>
                 <button class="btn small white" type="button" data-speed aria-label="Playback speed">1x</button>
               </div>
-              <p data-error hidden role="alert" style="font-weight:700;margin-bottom:0"></p>
+              <p data-error data-playback-error hidden role="alert" style="font-weight:700;margin-bottom:0"></p>
             </div>
             <div>
               <h3 style="margin-top:0;text-transform:uppercase">More samples</h3>
@@ -164,5 +220,6 @@
     </footer>
 
     <script src="app.js" defer></script>
+    <script src="demo.js" defer></script>
   </body>
 </html>

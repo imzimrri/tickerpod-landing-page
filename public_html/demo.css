@@ -1,0 +1,111 @@
+#try {
+  background: var(--paper);
+  scroll-margin-top: 4.5rem;
+}
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25rem;
+  align-items: start;
+  gap: 2.5rem;
+}
+
+.demo-phone {
+  width: 100%;
+  background: var(--black);
+  border: var(--border);
+  border-radius: 2rem;
+  padding: .4rem;
+  box-shadow: 6px 6px 0 var(--green);
+}
+
+.demo-screen {
+  background: var(--white);
+  border-radius: 1.35rem;
+  padding: .75rem clamp(.8rem, 3vw, 1.4rem) 1.4rem;
+  overflow-wrap: anywhere;
+}
+
+.demo-screen::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: .45rem;
+  background: var(--black);
+  border-radius: 1rem;
+  margin: 0 auto 1.25rem;
+}
+
+.demo-screen h3 {
+  font-size: 1.5rem;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.demo-screen h3, #demo-search { scroll-margin-block: 5rem 1rem; }
+
+#demo-search {
+  width: 100%;
+  border: var(--border);
+  background: var(--white);
+  color: var(--black);
+  padding: .55rem .65rem;
+  font: inherit;
+}
+
+.demo-count { font-weight: 700; margin: .75rem 0 .25rem; }
+
+.demo-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
+  gap: .5rem;
+  max-height: 13.5rem;
+  overflow-y: auto;
+  padding: .5rem;
+  margin: 0 -.5rem .8rem;
+}
+.demo-chips button {
+  min-height: 2.5rem;
+  border: 2px solid var(--black);
+  background: var(--paper);
+  color: var(--black);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.demo-chips button[aria-pressed="true"] { background: var(--green); }
+.demo-chips button:focus-visible { outline-offset: 0; }
+
+.demo-progress {
+  height: .7rem;
+  overflow: hidden;
+  background: var(--paper);
+  border: 2px solid var(--black);
+  margin: 1rem 0;
+}
+.demo-progress::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--green);
+  transform-origin: left;
+  animation: demo-progress 3s linear both;
+}
+@keyframes demo-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.demo-coverage dt { font-weight: 800; }
+.demo-coverage dt, .demo-coverage dd { display: inline; margin: 0; }
+.demo-screen .notice { border-color: var(--black); font-size: .85rem; }
+#demo-seek { margin-inline: 0; }
+
+@media (width < 700px) {
+  .demo-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-progress::before { animation: none; }
+}
