@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { readFileSync, statSync } from 'node:fs'
 
 const site = new URL('../public_html/', import.meta.url)
-const homepage = 'https://tickerpod.ai/'
+const homepage = 'https://www.tickerpod.ai/'
 
 const read = (file) => readFileSync(new URL(file, site), 'utf8')
 const isFile = (file) => statSync(new URL(file, site), { throwIfNoEntry: false })?.isFile()
